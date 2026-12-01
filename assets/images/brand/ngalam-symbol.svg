@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 58">
+  <g fill="none" stroke="#F4F0E4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main peak and overlapping ridge -->
+    <path d="M4 49 25 8 48 49"/>
+    <path d="M19 49 41 27 62 49"/>
+    <!-- Small, centered A-frame cabin and four-pane window -->
+    <path d="M30 49V39L39 31 48 39V49"/>
+    <path d="M39 36V49M34.5 41.5H43.5"/>
+    <!-- Crescent moon, deliberately clear of the mountain line -->
+    <path d="M57 7a10 10 0 1 1 0 20"/>
+    <!-- Separate tiered pine tree -->
+    <path d="M77 24v25M77 24 69 33h6l-8 8h7l-6 8h18l-6-8h7l-8-8h6z"/>
+  </g>
+</svg>

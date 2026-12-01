@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel — NGALAM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #f5f2e9;
+      color: #203b31;
+      padding: 28px 20px;
+    }
+    .wrap { max-width: 1050px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Anton', sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+    .sub { margin: 4px 0 0; font-size: 13px; color: #6c776e; }
+    .btn {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-dark { background: #203b31; color: #f5f2e9; }
+    .btn-warn { background: #f3e4c8; color: #7c5210; }
+    .btn-ok { background: #e2f0d9; color: #2d5a27; }
+    .btn-del { background: #fbe5e0; color: #a63722; }
+    .btn:hover { opacity: .88; }
+
+    .gate {
+      max-width: 380px;
+      margin: 80px auto;
+      padding: 32px;
+      border-radius: 22px;
+      background: #fbfaf6;
+      box-shadow: 0 20px 50px rgba(15, 31, 23, .12);
+    }
+    .gate input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border: 1.5px solid #e2dfd5;
+      border-radius: 12px;
+      font: inherit;
+    }
+    .gate-err { color: #b53a22; font-size: 12px; font-weight: 600; min-height: 18px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #e6e4da;
+    }
+    .stat-card span { font-size: 11px; color: #788279; font-weight: 700; text-transform: uppercase; }
+    .stat-card strong { display: block; margin-top: 6px; font-size: 28px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e6e4da;
+      border-radius: 18px;
+      overflow-x: auto;
+    }
+    .toolbar {
+      padding: 14px 18px;
+      border-bottom: 1px solid #efeee8;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar input {
+      padding: 9px 14px;
+      border: 1px solid #dcdad0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 13px;
+      width: min(300px, 100%);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #efeee8; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: #788279; background: #faf9f5; }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge.active { background: #e2f0d9; color: #2d5a27; }
+    .badge.deactivated { background: #fbe5e0; color: #a63722; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .empty { text-align: center; padding: 36px; color: #788279; }
+    [hidden] { display: none !important; }
+    @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="gate" id="adminGate">
+    <h1>ADMIN NGALAM</h1>
+    <p class="sub">Masukkan password admin untuk mengelola akun terdaftar.</p>
+    <form id="gateForm">
+      <input type="password" id="adminPass" placeholder="Password admin" required>
+      <div class="gate-err" id="gateErr"></div>
+      <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center;padding:13px;">Masuk Dashboard</button>
+    </form>
+  </div>
+
+  <div class="wrap" id="adminPanel" hidden>
+    <div class="top">
+      <div>
+        <h1>DASHBOARD ADMIN NGALAM</h1>
+        <p class="sub">Pantau, nonaktifkan, atau hapus akun pengguna terdaftar.</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="index.html" class="btn btn-dark">← Kembali ke Website</a>
+        <button type="button" class="btn btn-del" id="adminLogout">Keluar Admin</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><span>Total Akun</span><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><span>Akun Aktif</span><strong id="statActive">0</strong></div>
+      <div class="stat-card"><span>Dinonaktifkan</span><strong id="statDeactive">0</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="searchUser" placeholder="Cari nama, username, atau email...">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Username</th>
+            <th>Email & WhatsApp</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const USERS_KEY = 'ngalam_users';
+    const SESSION_KEY = 'ngalam_current_user';
+    const ADMIN_AUTH_KEY = 'ngalam_admin_ok';
+    const ADMIN_PASS = 'admin123'; // Ganti password admin di sini
+
+    const getUsers = () => {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+      catch { return []; }
+    };
+    const saveUsers = users => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+    const gate = document.getElementById('adminGate');
+    const panel = document.getElementById('adminPanel');
+    const tbody = document.getElementById('userTable');
+    const searchInput = document.getElementById('searchUser');
+
+    function showPanel() {
+      gate.hidden = true;
+      panel.hidden = false;
+      render();
+    }
+
+    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === '1') showPanel();
+
+    document.getElementById('gateForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('adminPass').value === ADMIN_PASS) {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+        showPanel();
+      } else {
+        document.getElementById('gateErr').textContent = 'Password admin salah.';
+      }
+    });
+
+    document.getElementById('adminLogout').addEventListener('click', () => {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      location.reload();
+    });
+
+    function render() {
+      const users = getUsers();
+      const q = searchInput.value.trim().toLowerCase();
+
+      document.getElementById('statTotal').textContent = users.length;
+      document.getElementById('statActive').textContent = users.filter(u => u.status !== 'deactivated').length;
+      document.getElementById('statDeactive').textContent = users.filter(u => u.status === 'deactivated').length;
+
+      const filtered = users.filter(u =>
+        (u.name || '').toLowerCase().includes(q) ||
+        (u.username || '').toLowerCase().includes(q) ||
+        (u.email || '').toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty">Belum ada akun terdaftar.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => {
+        const isDeactive = u.status === 'deactivated';
+        return `
+          <tr>
+            <td><strong>${u.name || '-'}</strong><br><small style="color:#788279">${u.createdAt || ''}</small></td>
+            <td>@${u.username || '-'}</td>
+            <td>${u.email}<br><small style="color:#788279">${u.phone || '-'}</small></td>
+            <td><span class="badge ${isDeactive ? 'deactivated' : 'active'}">${isDeactive ? 'Deactivated' : 'Active'}</span></td>
+            <td>
+              <div class="actions">
+                <button class="btn ${isDeactive ? 'btn-ok' : 'btn-warn'}" data-toggle="${u.email}">
+                  ${isDeactive ? 'Aktifkan' : 'Deactivate'}
+                </button>
+                <button class="btn btn-del" data-del="${u.email}">Hapus</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    tbody.addEventListener('click', e => {
+      const toggleEmail = e.target.dataset.toggle;
+      const delEmail = e.target.dataset.del;
+      let users = getUsers();
+
+      if (toggleEmail) {
+        users = users.map(u => u.email === toggleEmail
+          ? { ...u, status: u.status === 'deactivated' ? 'active' : 'deactivated' }
+          : u
+        );
+        saveUsers(users);
+        render();
+      }
+
+      if (delEmail && confirm(`Yakin mau hapus akun ${delEmail}?`)) {
+        users = users.filter(u => u.email !== delEmail);
+        saveUsers(users);
+        const cur = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (cur && cur.email === delEmail) localStorage.removeItem(SESSION_KEY);
+        render();
+      }
+    });
+
+    searchInput.addEventListener('input', render);
+  </script>
+</body>
+</html>

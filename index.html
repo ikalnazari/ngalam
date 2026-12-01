@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="NGALAM — The Cabin Hideaway. Modern cabin retreat di tengah suasana pegunungan.">
+  <title>NGALAM — The Cabin Hideaway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+  <header class="site-header wrap" id="siteHeader">
+    <a class="logo" href="#top" aria-label="NGALAM — The Cabin Hideaway, beranda">
+      <img class="logo-mark" src="assets/images/branding/ngalam-symbol.png" alt="" aria-hidden="true">
+      <span class="logo-divider" aria-hidden="true"></span>
+      <span class="logo-copy"><strong>NGALAM</strong><small>THE CABIN HIDEAWAY</small></span>
+    </a>
+    <button class="mobile-menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false"
+      aria-controls="mainNav"><span></span><span></span><span></span></button>
+    <nav id="mainNav" aria-label="Navigasi utama">
+      <a class="on" href="#top" data-nav="top">Home</a>
+      <a href="#units" data-nav="units" id="navCari">Our Cabins</a>
+      <a href="#amenities" data-nav="amenities">Amenities</a>
+      <a href="#location" data-nav="location">Location</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+      <div class="mobile-auth-links" aria-label="Akun">
+        <a class="mobile-login-link" href="#login">Login</a>
+        <a class="mobile-register-link" href="#register">Register</a>
+      </div>
+    </nav>
+    <div class="desktop-auth-actions" aria-label="Akun">
+      <a class="desktop-login-link" href="#login">Login</a>
+      <a class="desktop-register-link" href="#register">Register</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero hero-nature" aria-labelledby="hero-title">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> A MOUNTAIN CABIN ESCAPE</span>
+        <h1 id="hero-title">Find Your Calm<br><span>Escape to Nature</span></h1>
+        <p class="lead">Temukan pengalaman menginap di cabin modern dengan suasana pegunungan yang menenangkan, udara
+          segar, dan pemandangan alam yang memukau.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#units">Explore Our Cabins <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="#experience"><span class="play-icon" aria-hidden="true">▶</span> Watch
+            the Experience</a>
+        </div>
+        <div class="hero-proof">
+
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-glow"></div>
+      </div>
+      <div class="booking-bar" id="booking">
+
+        <!-- LOCATION -->
+        <button type="button" class="booking-location" id="locationPickerButton" aria-haspopup="dialog" aria-expanded="false">
+          <span class="booking-icon">⌖</span>
+          <span class="location-value" id="locationValue">Select Location</span>
+          <span class="location-arrow">⌄</span>
+        </button>
+
+        <div class="location-picker" id="locationPicker" hidden>
+          <div class="picker-heading">
+            <strong>Select Location</strong>
+            <button type="button" class="picker-close" id="locationClose" aria-label="Close">×</button>
+          </div>
+          <label class="location-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="locationSearch" type="search" placeholder="Search location" autocomplete="off">
+          </label>
+          <div class="location-results" id="locationResults">
+            <p class="location-region">NGALAM</p>
+            <button type="button" class="location-option" data-value="main" data-location-label="NGALAM — Main Location" data-location-subtitle="The Cabin Hideaway">
+              <span class="location-option-icon">⌂</span>
+              <span><strong>NGALAM — Main Location</strong><small>The Cabin Hideaway</small></span>
+              <span class="location-check">✓</span>
+            </button>
+            <button type="button" class="location-option" data-value="forest" data-location-label="NGALAM — Forest Area" data-location-subtitle="Contoh lokasi — dapat diedit">
+              <span class="location-option-icon">♧</span>
+              <span><strong>NGALAM — Forest Area</strong><small>Contoh lokasi — dapat diedit</small></span>
+              <span class="location-check">✓</span>
+            </button>
+            <button type="button" class="location-option" data-value="riverside" data-location-label="NGALAM — Riverside Area" data-location-subtitle="Contoh lokasi — dapat diedit">
+              <span class="location-option-icon">⌁</span>
+              <span><strong>NGALAM — Riverside Area</strong><small>Contoh lokasi — dapat diedit</small></span>
+              <span class="location-check">✓</span>
+            </button>
+            <button type="button" class="location-option" data-value="mountain" data-location-label="NGALAM — Mountain View" data-location-subtitle="Contoh lokasi — dapat diedit">
+              <span class="location-option-icon">△</span>
+              <span><strong>NGALAM — Mountain View</strong><small>Contoh lokasi — dapat diedit</small></span>
+              <span class="location-check">✓</span>
+            </button>
+            <p class="location-empty" id="locationEmpty" hidden>Location tidak ditemukan.</p>
+          </div>
+        </div>
+
+        <!-- DATE RANGE -->
+        <button type="button" class="date-range-field" id="dateRangeButton">
+          <span class="booking-icon">▦</span>
+          <span class="date-range-copy">
+            <span id="checkinLabel">Check-in</span>
+            <span class="date-separator">–</span>
+            <span id="checkoutLabel">Check-out</span>
+          </span>
+          <span class="night-count" id="nightCount">Select dates</span>
+        </button>
+
+        <!-- SEARCH -->
+        <button type="button" class="booking-submit" id="findStay">
+          Search <span>↗</span>
+        </button>
+
+        <div class="booking-modal-backdrop" id="bookingModalBackdrop" hidden></div>
+
+        <!-- CALENDAR POPUP -->
+        <div class="calendar-popup" id="calendarPopup" role="dialog" aria-label="Pilih tanggal menginap" hidden>
+          <div class="calendar-header">
+            <button type="button" id="calendarPrev" aria-label="Previous month">‹</button>
+            <div class="calendar-heading">
+              <strong>Select your stay</strong>
+              <small id="calendarHint">Choose check-in date</small>
+            </div>
+            <button type="button" id="calendarNext" aria-label="Next month">›</button>
+          </div>
+
+          <div class="calendar-months" id="calendarMonths"></div>
+
+          <div class="calendar-footer">
+            <span id="calendarSummary">No dates selected</span>
+            <div class="mobile-date-range" aria-live="polite">
+              <div class="mobile-date-point"><span>Check-in Date:</span><strong id="mobileCheckinDate">Pilih tanggal</strong></div>
+              <span class="mobile-date-moon" aria-hidden="true">☾</span>
+              <div class="mobile-date-point mobile-date-checkout"><span>Check-out Date:</span><strong id="mobileCheckoutDate">Pilih tanggal</strong></div>
+            </div>
+            <button type="button" id="calendarClear">Clear</button>
+            <button type="button" id="calendarDone">Done</button>
+          </div>
+          <button type="button" id="desktopCalendarSearch" class="desktop-calendar-search">⌕ &nbsp; Search</button>
+        </div>
+
+      </div>
+      <a class="scroll-cue" href="#units" aria-label="Scroll ke bawah"><span>↓</span></a>
+    </section>
+
+        <section class="experience-section" id="experience" aria-labelledby="experience-title">
+      <div class="experience-inner wrap">
+        <div class="experience-heading">
+          <div>
+            <span class="section-kicker">MORE THAN A PLACE TO STAY</span>
+            <h2 id="experience-title">A little closer<br><em>to what matters.</em></h2>
+          </div>
+          <p>Temukan cara sederhana untuk kembali terhubung dengan alam, diri sendiri, dan orang-orang tersayang.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card experience-card-large">
+            <div class="experience-image">
+              <img src="assets/images/experiences/sunrise.jpg" alt="Cahaya pagi menyambut di tengah alam" loading="lazy">
+              <span class="experience-index">01 / MORNING</span>
+            </div>
+            <div class="experience-card-copy">
+              <span class="experience-label">START SLOW</span>
+              <h3>Wake with the mountains.</h3>
+              <p>Awali hari dengan udara sejuk, cahaya matahari pertama, dan waktu yang berjalan lebih pelan.</p>
+            </div>
+          </article>
+          <article class="experience-card experience-card-offset">
+            <div class="experience-image">
+              <img src="assets/images/experiences/forest-walk.jpg" alt="Menjelajahi jalur alami di sekitar cabin" loading="lazy">
+              <span class="experience-index">02 / EXPLORE</span>
+            </div>
+            <div class="experience-card-copy">
+              <span class="experience-label">FIND YOUR PACE</span>
+              <h3>Wander a little further.</h3>
+              <p>Jelajahi suasana sekitar, dengarkan alam, dan nikmati momen tanpa terburu-buru.</p>
+            </div>
+          </article>
+          <article class="experience-card experience-card-wide">
+            <div class="experience-image">
+              <img src="assets/images/experiences/outdoor-dining.jpg" alt="Momen makan bersama di alam terbuka" loading="lazy">
+              <span class="experience-index">03 / TOGETHER</span>
+            </div>
+            <div class="experience-card-copy">
+              <span class="experience-label">MAKE IT COUNT</span>
+              <h3>Stay close. Feel more.</h3>
+              <p>Bagikan cerita, makanan hangat, dan malam yang terasa lebih dekat bersama orang terpenting.</p>
+            </div>
+          </article>
+        </div>
+        <div class="experience-footnote"><span>NGALAM — THE CABIN HIDEAWAY</span><span>TAKE A BREATH. STAY A WHILE. ↗</span></div>
+      </div>
+    </section>
+
+
+    <section class="journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="journey-inner wrap">
+        <div class="journey-intro">
+          <span class="section-kicker">A DIFFERENT KIND OF GETAWAY</span>
+          <h2 id="journey-title">Make room<br>for <em>what matters.</em></h2>
+          <div class="journey-controls" role="group" aria-label="Pilih momen di NGALAM">
+            <button type="button" class="journey-step is-active" data-journey-step="0" aria-pressed="true"><span class="journey-step-number">01</span><span class="journey-step-name">Arrive</span></button>
+            <button type="button" class="journey-step" data-journey-step="1" aria-pressed="false"><span class="journey-step-number">02</span><span class="journey-step-name">Unwind</span></button>
+            <button type="button" class="journey-step" data-journey-step="2" aria-pressed="false"><span class="journey-step-number">03</span><span class="journey-step-name">Reconnect</span></button>
+            <button type="button" class="journey-step" data-journey-step="3" aria-pressed="false"><span class="journey-step-number">04</span><span class="journey-step-name">Take it slow</span></button>
+          </div>
+          <div class="journey-progress" aria-hidden="true"><span id="journeyProgress"></span></div>
+          <div class="journey-caption"><span id="journeyCounter">01 / 04</span><span>A MOMENT AT A TIME</span></div>
+        </div>
+        <article class="journey-feature" aria-live="polite" aria-atomic="true">
+          <div class="journey-photo-wrap">
+            <img id="journeyImage" src="assets/images/hero/hero-main.jpg" alt="Cabin NGALAM di tengah suasana alam" loading="lazy">
+            <span class="journey-photo-index" id="journeyPhotoIndex">01 / A NEW PACE</span>
+          </div>
+          <div class="journey-feature-copy">
+            <div class="journey-feature-topline"><span>01 — ARRIVE</span><span>THE NGALAM EXPERIENCE</span></div>
+            <h3 id="journeyHeadline">A change of scenery.</h3>
+            <p id="journeyDescription">Tinggalkan riuh sehari-hari. Biarkan perjalanan menjadi awal dari jeda yang kamu butuhkan.</p>
+            <div class="journey-feature-bottom"><span>FIND YOUR OWN PACE</span><span aria-hidden="true">↗</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="unit-section" id="units">
+      <div class="unit-intro wrap">
+        <div><span class="section-kicker">FIND YOUR PERFECT STAY</span>
+          <h2>Discover Our <em>Cabins.</em></h2>
+          <p>Temukan unit cabin yang pas untuk jeda, quality time, dan petualangan kecilmu.</p>
+        </div>
+        <div class="unit-filter" role="group" aria-label="Filter tipe cabin"><button class="filter-chip active"
+            data-filter="all">All Cabins</button><button class="filter-chip" data-filter="couple">Couple</button><button
+            class="filter-chip" data-filter="family">Family</button><button class="filter-chip"
+            data-filter="forest">Forest View</button></div>
+      </div>
+      <<div class="unit-grid wrap" id="unitGrid">
+        <article class="unit-card" data-kind="couple forest" data-cabin="forest-aframe"><a class="unit-photo" href="#booking"><img
+              src="assets/images/cabins/cabin-01/cover.jpg"
+              alt="Forest A-frame cabin" loading="lazy"><span class="unit-tag">FOREST COLLECTION</span><span
+              class="photo-count">↗ Explore unit</span></a>
+          <div class="unit-info">
+            <div class="unit-title">
+              <div><span class="unit-type">01 / COUPLE CABIN</span>
+                <h3>Forest A-Frame</h3>
+                <p>Private hideaway surrounded by trees.</p>
+              </div><span class="unit-capacity">♙ 2 guests</span>
+            </div>
+            <div class="unit-specs"><span>Queen bed</span><span>Private bathroom</span><span>Forest deck</span></div>
+            <div class="unit-bottom"><span class="unit-price">From <b>Rp 850.000</b><small> / night</small></span><a
+                href="#booking" class="unit-link">View details ↗</a></div>
+          </div>
+        </article>
+        <article class="unit-card" data-kind="family" data-cabin="signature-cabin"><a class="unit-photo" href="#booking"><img
+              src="assets/images/cabins/cabin-02/cover.jpg"
+              alt="Family cabin exterior" loading="lazy"><span class="unit-tag">SIGNATURE COLLECTION</span><span
+              class="photo-count">↗ Explore unit</span></a>
+          <div class="unit-info">
+            <div class="unit-title">
+              <div><span class="unit-type">02 / FAMILY CABIN</span>
+                <h3>Signature Cabin</h3>
+                <p>More room to slow down together.</p>
+              </div><span class="unit-capacity">♙ 4 guests</span>
+            </div>
+            <div class="unit-specs"><span>2 queen beds</span><span>Private bathroom</span><span>Living space</span>
+            </div>
+            <div class="unit-bottom"><span class="unit-price">From <b>Rp 1.250.000</b><small> / night</small></span><a
+                href="#booking" class="unit-link">View details ↗</a></div>
+          </div>
+        </article>
+        <article class="unit-card" data-kind="couple forest" data-cabin="hillside-retreat"><a class="unit-photo" href="#booking"><img
+              src="assets/images/cabins/cabin-03/cover.jpg"
+              alt="Minimal cabin with terrace" loading="lazy"><span class="unit-tag">NATURE COLLECTION</span><span
+              class="photo-count">↗ Explore unit</span></a>
+          <div class="unit-info">
+            <div class="unit-title">
+              <div><span class="unit-type">03 / PREMIUM CABIN</span>
+                <h3>Hillside Retreat</h3>
+                <p>A quiet corner with a little extra comfort.</p>
+              </div><span class="unit-capacity">♙ 2 guests</span>
+            </div>
+            <div class="unit-specs"><span>King bed</span><span>Panoramic window</span><span>Private terrace</span></div>
+            <div class="unit-bottom"><span class="unit-price">From <b>Rp 1.100.000</b><small> / night</small></span><a
+                href="#booking" class="unit-link">View details ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="amenities-section" id="amenities">
+      <div class="wrap amenities-layout">
+        <div class="amenities-copy"><span class="section-kicker">THOUGHTFUL DETAILS</span>
+          <h2>Everything you need.<br><em>Nothing you don't.</em></h2>
+          <p>Setiap detail dirancang supaya kamu bisa menikmati waktu istirahat dengan nyaman, tanpa kehilangan
+            kedekatan dengan alam.</p><a class="text-link" href="#booking">Find your cabin ↗</a>
+        </div>
+        <div class="amenity-grid">
+          <article><span>⌂</span>
+            <h3>Comfortable Stay</h3>
+            <p>Tempat tidur nyaman dan ruang personal yang hangat.</p>
+          </article>
+          <article><span>◌</span>
+            <h3>Private Bathroom</h3>
+            <p>Kamar mandi pribadi untuk kenyamanan selama menginap.</p>
+          </article>
+          <article><span>⌁</span>
+            <h3>Nature-facing Deck</h3>
+            <p>Area luar untuk menikmati udara segar dan suasana sekitar.</p>
+          </article>
+          <article><span>✧</span>
+            <h3>Modern Essentials</h3>
+            <p>Fasilitas esensial untuk pengalaman menginap yang praktis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="location">
+      <div class="wrap location-panel">
+        <div><span class="section-kicker">GETTING HERE</span>
+          <h2>A little closer<br>to <em>nature.</em></h2>
+          <p>Perjalanan menuju ketenangan dimulai di sini. Nikmati suasana alam, pemandangan hijau, dan pengalaman menginap yang terasa lebih dekat dengan alam..</p><a class="text-link" href="#booking">Plan your visit ↗</a>
+        </div>
+        <div class="location-visual">
+          <video class="location-video" autoplay muted loop playsinline preload="metadata" aria-label="Suasana hutan dan area cabin NGALAM">
+            <source src="assets/videos/location/location-drone.mp4" type="video/mp4">
+          </video>
+          <div class="location-video-shade" aria-hidden="true"></div>
+          <div class="map-pin" aria-hidden="true">⌖</div>
+          <span>NGALAM<br><small>THE CABIN HIDEAWAY</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="experience">
+      <div class="wrap">
+        <div class="section-head-new"><span class="section-kicker">A SIMPLE GETAWAY</span>
+          <h2>Your stay, <em>made simple.</em></h2>
+        </div>
+        <div class="how-grid">
+          <article><b>01</b>
+            <h3>Choose your cabin</h3>
+            <p>Temukan tipe unit yang paling sesuai dengan kebutuhanmu.</p>
+          </article>
+          <article><b>02</b>
+            <h3>Select your dates</h3>
+            <p>Pilih tanggal menginap dan jumlah tamu melalui booking bar.</p>
+          </article>
+          <article><b>03</b>
+            <h3>Confirm your stay</h3>
+            <p>Hubungi tim NGALAM untuk konfirmasi detail dan reservasi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section">
+      <div class="wrap review-panel"><span class="section-kicker">A NOTE FROM OUR GUESTS</span>
+        <h2>Make room for <em>good moments.</em></h2>
+        <p>Ruang untuk beristirahat, terhubung, dan menikmati waktu yang lebih bermakna.</p>
+      </div>
+    </section>
+
+    <section class="faq-section wrap" id="faq">
+      <div><span class="section-kicker">GOOD TO KNOW</span>
+        <h2>Frequently asked <em>questions.</em></h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Bagaimana cara melakukan reservasi?</summary>
+          <p>Pilih tanggal dan unit yang diinginkan, lalu hubungi tim NGALAM untuk konfirmasi ketersediaan dan
+            pembayaran.</p>
+        </details>
+        <details>
+          <summary>Apakah harga sudah termasuk fasilitas?</summary>
+          <p>Detail harga dan fasilitas akan dikonfirmasi berdasarkan tipe unit yang dipilih.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa mengubah tanggal menginap?</summary>
+          <p>Kebijakan perubahan tanggal mengikuti ketentuan reservasi NGALAM.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap final-cta-inner">
+        <div><span class="section-kicker">YOUR NEXT ESCAPE STARTS HERE</span>
+          <h2>Find your place<br>to <em>slow down.</em></h2>
+        </div><a href="#booking" class="cta-book">Explore availability ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><a class="footer-brand" href="#top">NGALAM — The Cabin Hideaway</a><span>© <span
+          id="year">2026</span> NGALAM — The Cabin Hideaway · Foto dan harga dapat berubah, konfirmasi sebelum
+        pembayaran.</span></div>
+  </footer>
+
+  <!-- MODAL DETAIL CABIN -->
+<div class="cabin-modal-backdrop" id="cabinModalBackdrop" hidden>
+  <div class="cabin-modal" role="dialog" aria-modal="true" aria-labelledby="cabinModalTitle">
+    <button type="button" class="cabin-modal-close" id="cabinModalClose" aria-label="Tutup">×</button>
+    <div class="cabin-modal-media">
+      <img id="cabinModalImg" src="" alt="">
+      <span class="cabin-modal-tag" id="cabinModalTag"></span>
+    </div>
+    <div class="cabin-modal-body">
+      <span class="cabin-modal-type" id="cabinModalType"></span>
+      <h2 id="cabinModalTitle"></h2>
+      <p class="cabin-modal-desc" id="cabinModalDesc"></p>
+
+      <div class="cabin-modal-meta">
+        <span id="cabinModalCapacity"></span>
+        <span id="cabinModalSize"></span>
+      </div>
+
+      <h4>Fasilitas Termasuk</h4>
+      <ul class="cabin-modal-specs" id="cabinModalSpecs"></ul>
+
+      <div class="cabin-modal-footer">
+        <div class="cabin-modal-price">
+          <span>Mulai dari</span>
+          <strong id="cabinModalPrice"></strong>
+        </div>
+        <a href="#booking" class="cabin-modal-book" id="cabinModalBook">Pesan Sekarang ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="db.js"></script>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>

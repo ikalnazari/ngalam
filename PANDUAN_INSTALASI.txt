@@ -1,0 +1,76 @@
+=====================================================
+ NGALAM — The Cabin Hideaway
+ Panduan menjalankan website di komputer sendiri
+=====================================================
+
+Website ini memakai PHP + MySQL, jadi TIDAK bisa dibuka
+dengan klik dua kali index.html. Ikuti langkah berikut.
+
+-----------------------------------------------------
+LANGKAH 1 — Install XAMPP
+-----------------------------------------------------
+1. Download XAMPP dari https://www.apachefriends.org
+2. Install dengan pengaturan bawaan (Next terus).
+
+-----------------------------------------------------
+LANGKAH 2 — Nyalakan Apache dan MySQL
+-----------------------------------------------------
+1. Buka XAMPP Control Panel.
+2. Klik Start pada "Apache" dan "MySQL" sampai keduanya hijau.
+   (Jika Apache gagal karena port 80 dipakai program lain,
+   ganti port Apache ke 8080 lewat Config > httpd.conf,
+   lalu buka website lewat http://localhost:8080/ngalam/ )
+
+-----------------------------------------------------
+LANGKAH 3 — Taruh folder website di htdocs
+-----------------------------------------------------
+1. Ekstrak file zip ini. Hasilnya folder bernama "ngalam".
+2. Copy folder "ngalam" ke:
+      C:\xampp\htdocs\
+   Hasil akhir: C:\xampp\htdocs\ngalam\index.html
+
+-----------------------------------------------------
+LANGKAH 4 — Buat database
+-----------------------------------------------------
+1. Buka browser: http://localhost/phpmyadmin
+2. Klik tab "Import" > "Choose File" > pilih file:
+      ngalam\database\ngalam_db.sql
+3. Klik "Import" di paling bawah.
+   Akan muncul database "ngalam_db" dengan tabel "users".
+
+   (Alternatif: klik tab "SQL", lalu tempel isi file
+   ngalam_db.sql dan klik "Go".)
+
+-----------------------------------------------------
+LANGKAH 5 — Buka website
+-----------------------------------------------------
+Buka di browser:   http://localhost/ngalam/
+
+Coba klik "Register" untuk membuat akun, lalu "Login".
+Data akun tersimpan di database komputer masing-masing
+(tidak terbagi antar komputer).
+
+-----------------------------------------------------
+JIKA ADA MASALAH
+-----------------------------------------------------
+- "Tidak bisa terhubung ke server"
+    -> Apache belum menyala, atau website tidak dibuka lewat
+       http://localhost/...
+- "Server/database bermasalah"
+    -> MySQL belum menyala, atau Langkah 4 belum dilakukan.
+- Halaman 404 / Not Found
+    -> Lokasi folder salah. Harus C:\xampp\htdocs\ngalam\
+- Tampilan tidak berubah setelah update file
+    -> Tekan Ctrl + F5.
+- Login terkunci 15 menit setelah salah password 5 kali
+    -> Normal (fitur keamanan). Tunggu, atau kosongkan tabel
+       "login_attempts" di phpMyAdmin.
+
+-----------------------------------------------------
+CATATAN
+-----------------------------------------------------
+Pengaturan database (api/config.php) memakai user "root"
+tanpa password, sesuai bawaan XAMPP. Ini hanya untuk
+belajar / uji coba di komputer lokal. Jika website diunggah
+ke hosting, password database harus diganti dan dibuat
+user database khusus.
