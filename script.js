@@ -506,3 +506,45 @@
   });
 
 })();
+document.addEventListener("DOMContentLoaded", () => {
+  // Pilih hanya link menu utama (mengabaikan tombol Login/Register)
+  const navLinks = document.querySelectorAll('#mainNav a[data-nav]');
+
+  // Fungsi untuk memindahkan class "on" ke menu yang sesuai
+  function setActiveNav(targetId) {
+    navLinks.forEach((link) => {
+      link.classList.toggle("on", link.dataset.nav === targetId);
+    });
+  }
+
+  // 1. Pindahkan class "on" saat menu diklik
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      setActiveNav(link.dataset.nav);
+    });
+  });
+
+  // 2. Pindahkan class "on" otomatis saat halaman di-scroll
+  const sections = Array.from(navLinks)
+    .map((link) => document.getElementById(link.dataset.nav))
+    .filter(Boolean);
+
+  if (sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.id);
+          }
+        });
+      },
+      {
+        // Mengaktifkan menu ketika section masuk ke area tengah layar
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+});
